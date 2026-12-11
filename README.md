@@ -30,7 +30,7 @@ You need Python 3.9+ and ffmpeg (`brew install ffmpeg`). Ollama is optional but 
 ```bash
 make setup-whisper                  # .venv + openai-whisper (on Apple silicon it uses /usr/bin/python3, which installs torch)
 ollama pull mistral:7b-instruct     # optional: model-written summaries
-make setup-ocr                      # optional, macOS: Apple Vision OCR for images and slide text (~4 MB)
+make setup-ocr                      # optional, macOS: Apple Vision OCR for images, slide text and scanned PDFs (~4 MB)
 make doctor                         # what's available
 make demo                           # every bundled sample -> .data/demo/*.html
 ```
@@ -44,14 +44,14 @@ bin/summarise long-report.pdf --model qwen2.5:7b-instruct  # any Ollama model
 bin/summarise draft.md --engine extractive               # no model at all
 ```
 
-| Input | Extensions                              | How it is read                                                                                               |
-| ----- | --------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| Audio | .m4a .mp3 .wav .flac .ogg .opus .aiff … | Whisper, segments grouped into ~8 outline windows                                                            |
-| Video | .mp4 .mov .mkv .webm …                  | Whisper for speech, frame differences for slide changes, a thumbnail and (with OCR) the slide text per slide |
-| PDF   | .pdf                                    | `pdftotext` if installed, else pypdf, else a small built-in reader; one section per page                     |
-| HTML  | .html .htm                              | standard-library parser; keeps the article, drops scripts, menus, asides and footers; sections at h1-h3      |
-| Text  | .txt .md .rst .srt .vtt …               | Markdown headings become sections; subtitle cues are stripped                                                |
-| Image | .png .jpg .heic …                       | OCR (Apple Vision or tesseract), when installed                                                              |
+| Input | Extensions                              | How it is read                                                                                                                                                                     |
+| ----- | --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Audio | .m4a .mp3 .wav .flac .ogg .opus .aiff … | Whisper, segments grouped into ~8 outline windows                                                                                                                                  |
+| Video | .mp4 .mov .mkv .webm …                  | Whisper for speech, frame differences for slide changes, a thumbnail and (with OCR) the slide text per slide                                                                       |
+| PDF   | .pdf                                    | `pdftotext` if installed, else pypdf, else a small built-in reader; one section per page. Pages with no text layer (scans) are rendered and OCR'd when an OCR backend is installed |
+| HTML  | .html .htm                              | standard-library parser; keeps the article, drops scripts, menus, asides and footers; sections at h1-h3                                                                            |
+| Text  | .txt .md .rst .srt .vtt …               | Markdown headings become sections; subtitle cues are stripped                                                                                                                      |
+| Image | .png .jpg .heic …                       | OCR (Apple Vision or tesseract), when installed                                                                                                                                    |
 
 Useful options: `--chunk-chars` (map step size, default 6000), `--window` (seconds per audio
 outline entry), `--scene` and `--min-slide` (slide detection), `--ocr none|vision|tesseract`,
@@ -67,6 +67,7 @@ Every file in [`examples/`](examples/) was generated from the synthetic inputs i
 | [meeting-audio](examples/meeting-audio/team-sync-talk.md)       | 90 s `say`-voiced team meeting     | transcript, action items with owners, timestamped outline                 |
 | [slide-video](examples/slide-video/how-it-works.md)             | 48 s, five slides plus narration   | slide detection, OCR'd slide titles, speech per slide, frames in the HTML |
 | [handbook-pdf](examples/handbook-pdf/garden-handbook.md)        | three-page handbook PDF            | page outline with model headings                                          |
+| [scanned-pdf](examples/scanned-pdf/garden-handbook-scan.md)     | the same handbook as page images   | every page read with Apple Vision OCR, then summarised                    |
 | [map-reduce-pdf](examples/map-reduce-pdf/garden-handbook.md)    | the same PDF, `--chunk-chars 1200` | three map steps, then one reduce                                          |
 | [web-page](examples/web-page/rainwater-tank-guide.md)           | blog-style HTML page               | boilerplate stripped, headings as outline                                 |
 | [extractive-audio](examples/extractive-audio/team-sync-talk.md) | the meeting, `--engine extractive` | what you get with no model                                                |
@@ -109,18 +110,18 @@ file ──extract──▶ Document (sections: pages / headings / time windows 
                         report: <name>.md, <name>.json, <name>.html (+ <name>-slides/*.jpg)
 ```
 
-| Module          | Job                                                                                          |
-| --------------- | -------------------------------------------------------------------------------------------- |
-| `extract.py`    | file type detection; text, Markdown, subtitles, HTML and PDF into sections                   |
-| `media.py`      | Whisper transcription (cached per file and model), audio windows, slide detection and frames |
-| `pdf.py`        | PDF text (pdftotext → pypdf → built-in) and the tiny PDF writer used for the sample          |
-| `ocr.py`        | optional Apple Vision / tesseract OCR                                                        |
-| `chunk.py`      | chunking and batching                                                                        |
-| `summarise.py`  | the map-reduce pipeline and outline                                                          |
-| `llm.py`        | Ollama prompts, JSON parsing, on-disk reply cache, per-step fallback                         |
-| `extractive.py` | the no-model engine                                                                          |
-| `report.py`     | Markdown, JSON and HTML output                                                               |
-| `cli.py`        | `bin/summarise`                                                                              |
+| Module          | Job                                                                                                                                |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `extract.py`    | file type detection; text, Markdown, subtitles, HTML and PDF into sections                                                         |
+| `media.py`      | Whisper transcription (cached per file and model), audio windows, slide detection and frames                                       |
+| `pdf.py`        | PDF text (pdftotext → pypdf → built-in), page rendering for OCR (pdftoppm → Quartz), and the tiny PDF writers used for the samples |
+| `ocr.py`        | optional Apple Vision / tesseract OCR                                                                                              |
+| `chunk.py`      | chunking and batching                                                                                                              |
+| `summarise.py`  | the map-reduce pipeline and outline                                                                                                |
+| `llm.py`        | Ollama prompts, JSON parsing, on-disk reply cache, per-step fallback                                                               |
+| `extractive.py` | the no-model engine                                                                                                                |
+| `report.py`     | Markdown, JSON and HTML output                                                                                                     |
+| `cli.py`        | `bin/summarise`                                                                                                                    |
 
 Design choices:
 
@@ -133,7 +134,7 @@ Design choices:
 
 - Summaries come from a 7B model: good at structure and action items, but they can drop or blur details. Check important facts against the transcript.
 - Whisper mishears names and jargon, especially the `tiny` and `base` models. Use `--whisper-model small` or larger when names matter.
-- Scanned PDFs (no text layer) aren't OCR'd yet: see the [roadmap](ROADMAP.md).
+- Scanned PDFs need an OCR backend and a page renderer (`pdftoppm` from poppler, or Quartz after `make setup-ocr`). OCR reads plain text only: no columns, tables, handwriting or skew correction.
 - No speaker labels: meetings come out as one stream of text.
 - Slide detection is tuned for slides; busy footage with lots of motion gives many false slides (raise `--scene`, or `--min-slide`).
 - Whisper runs on the CPU here (`fp16=False`), so long recordings take a while: try `--whisper-model tiny` for a quick first pass. Transcripts are cached, so only the first run pays.
@@ -143,7 +144,7 @@ Design choices:
 ```bash
 ci/run.sh --fast      # preflight, static (compileall, pyflakes, shellcheck), unit tests
 ci/run.sh             # + e2e (ffmpeg + Whisper tiny on the samples) + live (Ollama on the PDF and HTML samples)
-make samples          # rebuild samples/ (macOS: say, ffmpeg, AppKit)
+make samples          # rebuild samples/ (macOS: say, ffmpeg, AppKit; poppler for the scan)
 make examples         # rebuild examples/ (needs Ollama)
 ```
 

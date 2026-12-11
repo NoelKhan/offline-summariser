@@ -31,3 +31,17 @@ def test_video_slides_are_detected_with_their_speech(tmp_path):
     assert all(o["image"] and (tmp_path / o["image"]).is_file() for o in data["outline"])
     assert "merged" in data["sections"][3]["text"].lower()
     assert "data:image/jpeg;base64," in (tmp_path / "how-it-works.html").read_text()
+
+
+def test_scanned_pdf_sample_is_ocred(tmp_path):
+    from offline_summariser import ocr, pdf
+
+    if ocr.backend() is None or pdf.rasteriser() is None:
+        pytest.skip("needs an OCR backend (make setup-ocr) and a page renderer")
+    assert (
+        cli.main([str(SAMPLES / "garden-handbook-scan.pdf"), "-o", str(tmp_path), "--engine", "extractive", "-q"]) == 0
+    )
+    data = json.loads((tmp_path / "garden-handbook-scan.json").read_text())
+    assert data["title"].startswith("Riverside Community Garden")
+    assert [s["page"] for s in data["sections"]] == [1, 2, 3]
+    assert any(n.startswith("pages 1, 2, 3 read with") for n in data["notes"]) and data["summary"]

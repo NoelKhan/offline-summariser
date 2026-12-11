@@ -9,6 +9,8 @@ run meeting-audio --engine ollama --model "$MODEL" samples/team-sync-talk.m4a
 run slide-video --engine ollama --model "$MODEL" samples/how-it-works.mp4
 run handbook-pdf --engine ollama --model "$MODEL" samples/garden-handbook.pdf
 run web-page --engine ollama --model "$MODEL" samples/rainwater-tank-guide.html
+# The same handbook as a scan with no text layer: every page goes through OCR.
+run scanned-pdf --engine ollama --model "$MODEL" samples/garden-handbook-scan.pdf
 # The same PDF in small chunks, to show map-reduce: several map steps, then a reduce.
 run map-reduce-pdf --engine ollama --model "$MODEL" --chunk-chars 1200 samples/garden-handbook.pdf
 # No model at all: what you get when Ollama is not running.

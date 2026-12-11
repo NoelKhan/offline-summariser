@@ -5,7 +5,11 @@ pypdf if that is importable, then a small built-in reader. The built-in reader u
 plain text operators that simple PDFs use (including the ones `write_pdf` makes); it is a
 fallback, not a general PDF parser.
 
-`write_pdf` makes a small text-only PDF, which is how the bundled sample is built.
+`rasterise` renders one page to PNG for OCR: poppler's pdftoppm when installed, else macOS
+Quartz (present after `make setup-ocr`).
+
+`write_pdf` makes a small text-only PDF, which is how the bundled sample is built;
+`write_image_pdf` wraps JPEG pages into a PDF with no text layer, like a scan.
 """
 
 from __future__ import annotations
@@ -14,7 +18,8 @@ import re
 import shutil
 import subprocess
 import zlib
-from typing import List, Sequence, Tuple
+from pathlib import Path
+from typing import List, Optional, Sequence, Tuple
 
 # ---------------------------------------------------------------- reading
 
@@ -111,6 +116,85 @@ def _apply(op: str, operands: List[str], out: List[str]) -> None:
             out.append("\n")
 
 
+def page_count(path: str) -> int:
+    """Pages in the file: pdfinfo when installed, else a count of /Type /Page objects."""
+    if shutil.which("pdfinfo"):
+        out = subprocess.run(["pdfinfo", path], capture_output=True, text=True, errors="replace")
+        m = re.search(r"^Pages:\s+(\d+)", out.stdout, re.M)
+        if out.returncode == 0 and m:
+            return int(m.group(1))
+    with open(path, "rb") as f:
+        return len(re.findall(rb"/Type\s*/Page(?![A-Za-z])", f.read()))
+
+
+# ---------------------------------------------------------------- rasterising (for OCR)
+
+
+class RasteriseError(Exception):
+    pass
+
+
+def _quartz_available() -> bool:
+    import importlib.util
+
+    return importlib.util.find_spec("Quartz") is not None
+
+
+def rasteriser() -> Optional[str]:
+    """Name of the page renderer `rasterise` will use, or None when there is none."""
+    if shutil.which("pdftoppm"):
+        return "pdftoppm"
+    return "quartz" if _quartz_available() else None
+
+
+def rasterise(path: str, page: int, dest: str, dpi: int = 150) -> Path:
+    """Render 1-based `page` of `path` to the PNG `dest` and return its path."""
+    out = Path(dest)
+    which = rasteriser()
+    if which == "pdftoppm":
+        stem = str(out.with_suffix(""))
+        res = subprocess.run(
+            ["pdftoppm", "-r", str(dpi), "-png", "-singlefile", "-f", str(page), "-l", str(page), path, stem],
+            capture_output=True,
+            text=True,
+        )
+        if res.returncode != 0 or not Path(stem + ".png").is_file():
+            raise RasteriseError("pdftoppm failed on page %d: %s" % (page, res.stderr.strip()[:200]))
+        if Path(stem + ".png") != out:
+            Path(stem + ".png").replace(out)
+        return out
+    if which == "quartz":
+        _quartz_render(path, page, str(out), dpi)
+        return out
+    raise RasteriseError("no page renderer: install poppler (pdftoppm) or run `make setup-ocr`")
+
+
+def _quartz_render(path: str, page: int, dest: str, dpi: int) -> None:
+    import Quartz  # pyobjc, macOS only; imported lazily
+    from Foundation import NSURL
+
+    doc = Quartz.CGPDFDocumentCreateWithURL(NSURL.fileURLWithPath_(path))
+    pg = Quartz.CGPDFDocumentGetPage(doc, page) if doc is not None else None
+    if pg is None:
+        raise RasteriseError("Quartz cannot open page %d of %s" % (page, path))
+    box = Quartz.CGPDFPageGetBoxRect(pg, Quartz.kCGPDFMediaBox)
+    scale = dpi / 72.0
+    w, h = int(box.size.width * scale), int(box.size.height * scale)
+    ctx = Quartz.CGBitmapContextCreate(
+        None, w, h, 8, 0, Quartz.CGColorSpaceCreateDeviceRGB(), Quartz.kCGImageAlphaPremultipliedLast
+    )
+    Quartz.CGContextSetRGBFillColor(ctx, 1, 1, 1, 1)
+    Quartz.CGContextFillRect(ctx, Quartz.CGRectMake(0, 0, w, h))
+    Quartz.CGContextScaleCTM(ctx, scale, scale)
+    Quartz.CGContextTranslateCTM(ctx, -box.origin.x, -box.origin.y)
+    Quartz.CGContextDrawPDFPage(ctx, pg)
+    img = Quartz.CGBitmapContextCreateImage(ctx)
+    target = Quartz.CGImageDestinationCreateWithURL(NSURL.fileURLWithPath_(dest), "public.png", 1, None)
+    Quartz.CGImageDestinationAddImage(target, img, None)
+    if not Quartz.CGImageDestinationFinalize(target):
+        raise RasteriseError("Quartz could not write %s" % dest)
+
+
 # ---------------------------------------------------------------- writing
 
 Line = Tuple[str, str]  # (style, text): style is "h1", "h2" or "p"
@@ -164,7 +248,58 @@ def write_pdf(path: str, pages: Sequence[Sequence[Line]], title: str = "") -> No
                 "/Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> >>" % (6 + 2 * i)
             ).encode()
         )
-        objs.append(b"<< /Length %d /Filter /FlateDecode >>\nstream\n" % len(body) + body + b"\nendstream")
+        objs.append(_stream(body, b"/Filter /FlateDecode"))
+    _finish(path, objs, title)
+
+
+def _stream(body: bytes, extra: bytes = b"") -> bytes:
+    return b"<< /Length %d %s >>\nstream\n" % (len(body), extra) + body + b"\nendstream"
+
+
+def jpeg_info(data: bytes) -> Tuple[int, int, int]:
+    """(width, height, colour components) from a JPEG's start-of-frame marker."""
+    i = 2
+    while i + 9 < len(data):
+        if data[i] != 0xFF:
+            i += 1
+            continue
+        marker, length = data[i + 1], int.from_bytes(data[i + 2 : i + 4], "big")
+        if 0xC0 <= marker <= 0xCF and marker not in (0xC4, 0xC8, 0xCC):
+            return (
+                int.from_bytes(data[i + 7 : i + 9], "big"),
+                int.from_bytes(data[i + 5 : i + 7], "big"),
+                data[i + 9],
+            )
+        i += 2 + length
+    raise ValueError("not a JPEG (no start-of-frame marker)")
+
+
+def write_image_pdf(path: str, jpegs: Sequence[bytes], title: str = "") -> None:
+    """An A4 PDF with one full-page JPEG per page and no text layer, like a scanned document."""
+    objs: List[bytes] = [b"<< /Type /Catalog /Pages 2 0 R >>", b""]
+    kids = []
+    for jpg in jpegs:
+        w, h, comps = jpeg_info(jpg)
+        space = b"/DeviceGray" if comps == 1 else b"/DeviceRGB"
+        objs.append(
+            _stream(jpg, b"/Type /XObject /Subtype /Image /Width %d /Height %d /ColorSpace %s "
+                    b"/BitsPerComponent 8 /Filter /DCTDecode" % (w, h, space))
+        )  # fmt: skip
+        img = len(objs)
+        objs.append(_stream(b"q 595 0 0 842 0 0 cm /Im0 Do Q"))
+        content = len(objs)
+        objs.append(
+            (
+                "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents %d 0 R "
+                "/Resources << /XObject << /Im0 %d 0 R >> >> >>" % (content, img)
+            ).encode()
+        )
+        kids.append("%d 0 R" % len(objs))
+    objs[1] = ("<< /Type /Pages /Kids [%s] /Count %d >>" % (" ".join(kids), len(kids))).encode()
+    _finish(path, objs, title)
+
+
+def _finish(path: str, objs: List[bytes], title: str) -> None:
     info = ""
     if title:
         objs.append(("<< /Title (%s) >>" % _esc(title)).encode("latin-1", "replace"))

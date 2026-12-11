@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 from typing import List, Optional
 
-from . import __version__, ocr
+from . import __version__, ocr, pdf
 from .chunk import DEFAULT_CHARS
 from .extract import KINDS, UnsupportedInput, load
 from .extractive import Extractive
@@ -43,7 +43,12 @@ def parser() -> argparse.ArgumentParser:
     )
     p.add_argument("--scene", type=float, default=2.0, help="video: percent of pixels that must change for a new slide")
     p.add_argument("--min-slide", type=float, default=4.0, help="shortest slide, in seconds")
-    p.add_argument("--ocr", choices=["auto", "vision", "tesseract", "none"], default="auto")
+    p.add_argument(
+        "--ocr",
+        choices=["auto", "vision", "tesseract", "none"],
+        default="auto",
+        help="OCR for images, slide text and scanned PDF pages",
+    )
     p.add_argument("--no-cache", action="store_true", help="ask the model again even for cached prompts")
     p.add_argument("-q", "--quiet", action="store_true")
     p.add_argument("--doctor", action="store_true", help="show which tools and models are available")
@@ -64,7 +69,11 @@ def doctor(client: Client, model: str) -> int:
     row("ollama", up, client.base_url)
     row("model", model in tags or model + ":latest" in tags, model)
     row("pdftotext", bool(shutil.which("pdftotext")), "better PDF text; a built-in reader is the fallback")
-    row("ocr", be is not None, be[0] if be else "images and slide text (make setup-ocr)")
+    row("ocr", be is not None, be[0] if be else "images, slide text, scanned PDFs (make setup-ocr)")
+    renderer = pdf.rasteriser()
+    row(
+        "pdf pages", renderer is not None, renderer or "renders scanned PDF pages: pdftoppm (poppler) or make setup-ocr"
+    )
     return 0
 
 
