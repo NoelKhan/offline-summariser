@@ -1,0 +1,13 @@
+Good morning everyone, and welcome to the weekly sync for the Lantern notes app. This is a short one, so let's get straight into it.
+
+First, the release. Version two point four went out to beta testers on Tuesday. Crash reports are down by about a third compared with the last beta, and most of the remaining crashes come from the new sync screen. Priya will look into the sync screen crash and report back by Thursday.
+
+Second, performance. Opening a notebook with more than five hundred notes still takes over two seconds on older phones. We agreed that the target is under one second. Marco will profile the notebook loader this week and share the numbers in the team channel.
+
+Third, the onboarding survey. We got one hundred and twelve responses. People like the clean design, but many said they could not find the export button. The decision today is to move export into the main menu for the next release. Sam needs to update the help pages once the new menu is merged.
+
+Fourth, hiring. We are still looking for a second designer. Please send any referrals to Dana before the end of the month.
+
+Finally, a reminder that the office is closed next Monday for the public holiday, so the next sync moves to Tuesday at ten.
+
+To recap the action items. Priya investigates the sync screen crash by Thursday. Marco profiles the notebook loader and shares the results. Sam updates the help pages after the menu change. And everyone sends designer referrals to Dana by the end of the month. Thanks, everyone. That's all for today.

@@ -1,0 +1,149 @@
+{
+  "tool": "offline-summariser 0.1.0",
+  "generated": "2026-12-11T00:51:40Z",
+  "source": "garden-handbook.pdf",
+  "kind": "pdf",
+  "title": "Riverside Community Garden: Volunteer Handbook",
+  "duration": null,
+  "engine": "ollama:mistral:7b-instruct",
+  "words": 429,
+  "chunks": [
+    {
+      "index": 0,
+      "label": "sections 1-1",
+      "chars": 821
+    },
+    {
+      "index": 1,
+      "label": "sections 2-2",
+      "chars": 853
+    },
+    {
+      "index": 2,
+      "label": "sections 3-3",
+      "chars": 786
+    }
+  ],
+  "headline": "Riverside Community Garden Volunteer Handbook",
+  "summary": "This handbook details the organization of a fictional community garden with 40 raised beds, managed by a volunteer committee that meets monthly. Beds are allocated each spring from a waiting list. Volunteers are responsible for their own beds and shared areas, with gates opening at 7am and closing at sunset. Safety guidelines include wearing gloves and closed shoes, reporting every injury, and using watering cans from rain tanks first, only using the mains tap when tanks are empty. The spring planting day is on the third Saturday of September, and the summer watering roster will be published by the end of August. Volunteers need to add their names to it before the first of September.",
+  "key_points": [
+    "Community garden with 40 raised beds",
+    "Volunteer-run committee",
+    "Beds allocated from a waiting list",
+    "Volunteers responsible for their own beds and shared areas",
+    "Specific watering times",
+    "Safety equipment requirements",
+    "Injury reporting procedure",
+    "Spring planting date",
+    "Summer watering roster publication and volunteer sign-up deadline"
+  ],
+  "action_items": [
+    "Complete safety induction for key access",
+    "Report leaking hose or tap to maintenance lead",
+    "Wearing gloves and closed shoes, reporting injuries",
+    "Preparing beds for spring planting",
+    "Adding names to the summer watering roster",
+    "Contacting the appropriate lead through the noticeboard at the main gate"
+  ],
+  "outline": [
+    {
+      "title": "Page 1",
+      "headline": "Organization of the Garden",
+      "start": null,
+      "end": null,
+      "page": 1,
+      "image": null,
+      "words": 141
+    },
+    {
+      "title": "Page 2",
+      "headline": "Watering and Compost Guidelines",
+      "start": null,
+      "end": null,
+      "page": 2,
+      "image": null,
+      "words": 155
+    },
+    {
+      "title": "Page 3",
+      "headline": "Safety and Contacts",
+      "start": null,
+      "end": null,
+      "page": 3,
+      "image": null,
+      "words": 133
+    }
+  ],
+  "partials": [
+    {
+      "headline": "Introduction to Riverside Community Garden",
+      "summary": "This handbook is for new volunteers at a fictional community garden with 40 raised beds. It explains the garden's organization, volunteer responsibilities, and contact information for issues.",
+      "key_points": [
+        "The garden is run by a volunteer committee that meets monthly.",
+        "Beds are allocated each spring from a waiting list.",
+        "Volunteers are responsible for their own beds and shared areas.",
+        "Gates open at 7am and close at sunset."
+      ],
+      "action_items": [
+        "Keys are held by the committee and volunteers who have completed the safety induction."
+      ]
+    },
+    {
+      "headline": "Watering Guidelines and Procedures",
+      "summary": "Watering should be done early morning or evening, use watering cans from rain tanks first, and only use the mains tap when tanks are empty. Report any leaking hose or tap to the maintenance lead within a day.",
+      "key_points": [
+        "Watering should be done at specific times",
+        "Use watering cans from rain tanks first",
+        "Only use mains tap when rain tanks are empty",
+        "Report leaking hose or tap to maintenance lead"
+      ],
+      "action_items": [
+        "Report leaking hose or tap to maintenance lead"
+      ]
+    },
+    {
+      "headline": "Safety Guidelines and Upcoming Dates",
+      "summary": "Wear gloves for compost handling and closed shoes at all times. First aid kit is in the shed. Report every injury in the incident book and inform a committee member the same day. The spring planting day is on the third Saturday of September. Every bed holder should prepare their bed by then. The summer watering roster will be published by the end of August, and volunteers need to add their names to it before the first of September.",
+      "key_points": [
+        "Safety equipment requirements",
+        "Injury reporting procedure",
+        "Spring planting date",
+        "Summer watering roster publication and volunteer sign-up deadline",
+        "Contacts for bed allocations, maintenance, and safety matters"
+      ],
+      "action_items": [
+        "Wearing gloves and closed shoes, reporting injuries, preparing beds for spring planting, adding names to the summer watering roster, contacting the appropriate lead through the noticeboard at the main gate]"
+      ]
+    }
+  ],
+  "notes": [
+    "text extracted with pdftotext"
+  ],
+  "seconds": {
+    "summary": 0.0,
+    "outline": 0.0
+  },
+  "sections": [
+    {
+      "title": "Page 1",
+      "start": null,
+      "end": null,
+      "page": 1,
+      "text": "Riverside Community Garden: Volunteer Handbook\nThis handbook is for new volunteers at the Riverside Community Garden, a fictional shared\ngarden of forty raised beds. It explains how the garden runs, what we ask of every\nvolunteer, and who to contact when something goes wrong.\n\nHow the garden is organised\nThe garden is run by a volunteer committee that meets on the first Saturday of every month.\nBeds are allocated each spring from a waiting list. Each bed holder looks after their own\nbed, and everyone shares the common areas: the herb spiral, the compost bays and the tool\nshed.\n\nOpening hours\nThe gates open at seven in the morning and close at sunset. The last volunteer to leave must\nlock the shed and the main gate. Keys are held by the committee and by volunteers who have\ncompleted the safety induction."
+    },
+    {
+      "title": "Page 2",
+      "start": null,
+      "end": null,
+      "page": 2,
+      "text": "Watering\nWater is our largest cost. Please water in the early morning or the evening, never in the\nheat of the day. Use the watering cans from the rain tanks first, and only use the mains tap\nwhen the tanks are empty. Report any leaking hose or tap to the maintenance lead within a\nday.\n\nCompost\nWe run a three-bay system. Bay one takes fresh green waste and shredded paper. Bay two is\nturned every second week by the compost roster. Bay three is finished compost, free for all\nbed holders. Do not add meat, dairy or diseased plants. Volunteers on the compost roster\nshould record each turning in the logbook in the shed.\n\nTools\nTools must be signed out in the tool log and returned clean on the same day. Sharp tools are\nkept in the locked cabinet. Anyone using the hedge trimmer must first complete the power\ntool briefing with the safety lead."
+    },
+    {
+      "title": "Page 3",
+      "start": null,
+      "end": null,
+      "page": 3,
+      "text": "Safety\nWear gloves when handling compost and closed shoes at all times. The first aid kit is on the\nleft inside the shed door. Report every injury, however small, in the incident book and tell\na committee member the same day.\n\nUpcoming dates\nThe spring planting day is on the third Saturday of September. Every bed holder should\nprepare their bed by then. The committee will publish the summer watering roster by the end\nof August, and volunteers need to add their names to it before the first of September.\n\nContacts\nThe garden coordinator handles bed allocations and new volunteers. The maintenance lead\nhandles taps, hoses, fences and the shed. The safety lead runs the inductions and the power\ntool briefing. All three can be reached through the noticeboard at the main gate."
+    }
+  ]
+}

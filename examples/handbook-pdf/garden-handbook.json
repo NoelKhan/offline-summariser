@@ -1,0 +1,95 @@
+{
+  "tool": "offline-summariser 0.1.0",
+  "generated": "2026-12-11T00:51:40Z",
+  "source": "garden-handbook.pdf",
+  "kind": "pdf",
+  "title": "Riverside Community Garden: Volunteer Handbook",
+  "duration": null,
+  "engine": "ollama:mistral:7b-instruct",
+  "words": 429,
+  "chunks": [
+    {
+      "index": 0,
+      "label": "sections 1-3",
+      "chars": 2464
+    }
+  ],
+  "headline": "Organization and Rules of the Riverside Community Garden",
+  "summary": "The garden is run by a volunteer committee that meets monthly. Beds are allocated each spring from a waiting list. Each bed holder is responsible for their own bed and shares common areas. The garden has opening hours, watering guidelines, a compost system, tool usage rules, safety guidelines, upcoming dates, and contact information for garden coordinator, maintenance lead, and safety lead.",
+  "key_points": [
+    "The garden is run by a volunteer committee that meets monthly",
+    "Beds are allocated each spring from a waiting list",
+    "Everyone shares the common areas: herb spiral, compost bays, and tool shed",
+    "Watering should be done in the early morning or evening, never in the heat of the day",
+    "Compost system consists of three bays with specific waste types",
+    "Tools must be signed out and returned clean on the same day",
+    "Safety guidelines include wearing gloves and closed shoes, reporting injuries, and completing power tool briefing for hedge trimmer use",
+    "Upcoming dates include spring planting day and summer watering roster publication"
+  ],
+  "action_items": [
+    "Last volunteer must lock the shed and the main gate",
+    "Report any leaking hose or tap to the maintenance lead within a day",
+    "Volunteers on the compost roster should record each turning in the logbook",
+    "Add names to the summer watering roster before the first of September"
+  ],
+  "outline": [
+    {
+      "title": "Page 1",
+      "headline": "Organization of the Garden",
+      "start": null,
+      "end": null,
+      "page": 1,
+      "image": null,
+      "words": 141
+    },
+    {
+      "title": "Page 2",
+      "headline": "Watering and Compost Guidelines",
+      "start": null,
+      "end": null,
+      "page": 2,
+      "image": null,
+      "words": 155
+    },
+    {
+      "title": "Page 3",
+      "headline": "Safety and Contacts",
+      "start": null,
+      "end": null,
+      "page": 3,
+      "image": null,
+      "words": 133
+    }
+  ],
+  "partials": [],
+  "notes": [
+    "text extracted with pdftotext"
+  ],
+  "seconds": {
+    "summary": 0.0,
+    "outline": 4.7
+  },
+  "sections": [
+    {
+      "title": "Page 1",
+      "start": null,
+      "end": null,
+      "page": 1,
+      "text": "Riverside Community Garden: Volunteer Handbook\nThis handbook is for new volunteers at the Riverside Community Garden, a fictional shared\ngarden of forty raised beds. It explains how the garden runs, what we ask of every\nvolunteer, and who to contact when something goes wrong.\n\nHow the garden is organised\nThe garden is run by a volunteer committee that meets on the first Saturday of every month.\nBeds are allocated each spring from a waiting list. Each bed holder looks after their own\nbed, and everyone shares the common areas: the herb spiral, the compost bays and the tool\nshed.\n\nOpening hours\nThe gates open at seven in the morning and close at sunset. The last volunteer to leave must\nlock the shed and the main gate. Keys are held by the committee and by volunteers who have\ncompleted the safety induction."
+    },
+    {
+      "title": "Page 2",
+      "start": null,
+      "end": null,
+      "page": 2,
+      "text": "Watering\nWater is our largest cost. Please water in the early morning or the evening, never in the\nheat of the day. Use the watering cans from the rain tanks first, and only use the mains tap\nwhen the tanks are empty. Report any leaking hose or tap to the maintenance lead within a\nday.\n\nCompost\nWe run a three-bay system. Bay one takes fresh green waste and shredded paper. Bay two is\nturned every second week by the compost roster. Bay three is finished compost, free for all\nbed holders. Do not add meat, dairy or diseased plants. Volunteers on the compost roster\nshould record each turning in the logbook in the shed.\n\nTools\nTools must be signed out in the tool log and returned clean on the same day. Sharp tools are\nkept in the locked cabinet. Anyone using the hedge trimmer must first complete the power\ntool briefing with the safety lead."
+    },
+    {
+      "title": "Page 3",
+      "start": null,
+      "end": null,
+      "page": 3,
+      "text": "Safety\nWear gloves when handling compost and closed shoes at all times. The first aid kit is on the\nleft inside the shed door. Report every injury, however small, in the incident book and tell\na committee member the same day.\n\nUpcoming dates\nThe spring planting day is on the third Saturday of September. Every bed holder should\nprepare their bed by then. The committee will publish the summer watering roster by the end\nof August, and volunteers need to add their names to it before the first of September.\n\nContacts\nThe garden coordinator handles bed allocations and new volunteers. The maintenance lead\nhandles taps, hoses, fences and the shed. The safety lead runs the inductions and the power\ntool briefing. All three can be reached through the noticeboard at the main gate."
+    }
+  ]
+}

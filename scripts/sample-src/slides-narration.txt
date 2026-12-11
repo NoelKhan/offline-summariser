@@ -1,0 +1,10 @@
+# How offline summaries work
+This short video explains how a file becomes a summary without leaving your computer. There are four steps, and each one runs locally.
+# Step one: extract the text
+First the tool turns the input into text. Speech is transcribed with Whisper, PDF and web pages are read directly, and slide text can be read with on device OCR.
+# Step two: map
+Long inputs are cut into chunks that fit the model's context. A local model writes short notes for each chunk, with key points and any action items it finds.
+# Step three: reduce
+The chunk notes are merged, in rounds if needed, until one summary remains. Repeated points are folded together, so the final list stays short.
+# Step four: the report
+The result is written as Markdown, JSON and a single HTML page, with a timestamped outline like the one for this video. Try it on your own recordings next.

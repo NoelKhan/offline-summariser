@@ -1,0 +1,124 @@
+{
+  "tool": "offline-summariser 0.1.0",
+  "generated": "2026-12-11T00:51:35Z",
+  "source": "how-it-works.mp4",
+  "kind": "video",
+  "title": "Offline Summarization Process",
+  "duration": 48.006485,
+  "engine": "ollama:mistral:7b-instruct",
+  "words": 233,
+  "chunks": [
+    {
+      "index": 0,
+      "label": "0:00-0:48",
+      "chars": 1498
+    }
+  ],
+  "headline": "Offline Summarization Process",
+  "summary": "The video explains a 4-step process for creating a summary from a file locally without leaving the computer. The process includes extracting the text, mapping, reducing, and generating the report.",
+  "key_points": [
+    "The process runs locally",
+    "The input is converted to text",
+    "Long inputs are divided into chunks",
+    "Short notes are written for each chunk",
+    "The notes are merged until one summary remains",
+    "The result is written in Markdown, JSON, and HTML"
+  ],
+  "action_items": [
+    "Try the process on your own recordings"
+  ],
+  "outline": [
+    {
+      "title": "Slide 1: How offline summaries work",
+      "headline": "",
+      "start": 0.0,
+      "end": 8.0,
+      "page": null,
+      "image": "how-it-works-slides/slide-001.jpg",
+      "words": 44
+    },
+    {
+      "title": "Slide 2: Step one: extract the text",
+      "headline": "",
+      "start": 8.0,
+      "end": 19.0,
+      "page": null,
+      "image": "how-it-works-slides/slide-002.jpg",
+      "words": 42
+    },
+    {
+      "title": "Slide 3: Step two: map",
+      "headline": "",
+      "start": 19.0,
+      "end": 29.0,
+      "page": null,
+      "image": "how-it-works-slides/slide-003.jpg",
+      "words": 45
+    },
+    {
+      "title": "Slide 4: Step three: reduce",
+      "headline": "",
+      "start": 29.0,
+      "end": 38.0,
+      "page": null,
+      "image": "how-it-works-slides/slide-004.jpg",
+      "words": 42
+    },
+    {
+      "title": "Slide 5: Step four: the report",
+      "headline": "",
+      "start": 38.0,
+      "end": 48.006485,
+      "page": null,
+      "image": "how-it-works-slides/slide-005.jpg",
+      "words": 60
+    }
+  ],
+  "partials": [],
+  "notes": [
+    "slide text read with vision OCR",
+    "5 slides detected (>= 2.0% of pixels changed)",
+    "transcribed with Whisper base"
+  ],
+  "seconds": {
+    "summary": 0.0,
+    "outline": 0.0
+  },
+  "sections": [
+    {
+      "title": "Slide 1: How offline summaries work",
+      "start": 0.0,
+      "end": 8.0,
+      "page": null,
+      "text": "[slide] How offline summaries work / This short video explains how a file becomes a summary without leaving / your computer.\n\nThis short video explains how a file becomes a summary without leaving your computer. There are four steps and each one runs locally."
+    },
+    {
+      "title": "Slide 2: Step one: extract the text",
+      "start": 8.0,
+      "end": 19.0,
+      "page": null,
+      "text": "[slide] Step one: extract the text / First the tool turns the input into text.\n\nFirst the tool turns the input into text. Speeches transcribed with whisper, PDF and web pages are read directly, and slide text can be read with on-deviceocr."
+    },
+    {
+      "title": "Slide 3: Step two: map",
+      "start": 19.0,
+      "end": 29.0,
+      "page": null,
+      "text": "[slide] Step two: map / Long inputs are cut into chunks that fit the model's context.\n\nLong inputs are cut into chunks that fit the model's context. A local model writes short notes for each chunk, with key points and any action items it finds."
+    },
+    {
+      "title": "Slide 4: Step three: reduce",
+      "start": 29.0,
+      "end": 38.0,
+      "page": null,
+      "text": "[slide] Step three: reduce / The chunk notes are merged, in rounds if needed, until one / summary remains.\n\nThe chunk notes emerged in rounds if needed until one summary remains. Repeated points are folded together, so the final list stays short."
+    },
+    {
+      "title": "Slide 5: Step four: the report",
+      "start": 38.0,
+      "end": 48.006485,
+      "page": null,
+      "text": "[slide] Step four: the report / The result is written as Markdown, JSON and a single HTML page, with a / timestamped outline like the one for this video.\n\nThe result is written as markdown, JSO N, and a single HTML page, with a time stamped outline like the one for this video. Try it on your own recordings next."
+    }
+  ]
+}

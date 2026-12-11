@@ -1,0 +1,96 @@
+{
+  "tool": "offline-summariser 0.1.0",
+  "generated": "2026-12-11T00:51:40Z",
+  "source": "team-sync-talk.m4a",
+  "kind": "audio",
+  "title": "Marco profiles the notebook loader and shares the…",
+  "duration": 88.58,
+  "engine": "extractive",
+  "words": 262,
+  "chunks": [
+    {
+      "index": 0,
+      "label": "0:00-1:29",
+      "chars": 1484
+    }
+  ],
+  "headline": "Marco profiles the notebook loader and shares the…",
+  "summary": "Priya will look into the sync screen crash and report back by Thursday. The decision today is to move export into the main menu for the next release. needs to update the help pages once the new menu is merged. Marco profiles the notebook loader and shares the results. updates the help pages after the menu change and everyone sends designer referrals to Dana by the end of the month.",
+  "key_points": [
+    "[0:00] Good morning everyone and welcome to the weekly sync for the Lantern Notes app.",
+    "Crash reports are down by about a third compared with the last beta and most of the remaining crashes come from the new sync screen.",
+    "Using a notebook with more than 500 notes still takes over 2 seconds on older phones.",
+    "Marco will profile the notebook loader this week and share the numbers in the team channel.",
+    "So the next sync moves to Tuesday at 10.",
+    "To recap the action items, Priya investigates the sync screen crash by Thursday."
+  ],
+  "action_items": [
+    "This is a short one, so let's get straight into it.",
+    "Priya will look into the sync screen crash and report back by Thursday.",
+    "Marco will profile the notebook loader this week and share the numbers in the team channel.",
+    "The decision today is to move export into the main menu for the next release. needs to update the help pages once the new menu is merged.",
+    "Please send any referrals to Dana before the end of the month.",
+    "To recap the action items, Priya investigates the sync screen crash by Thursday.",
+    "Marco profiles the notebook loader and shares the results. updates the help pages after the menu change and everyone sends designer referrals to Dana by the end of the month."
+  ],
+  "outline": [
+    {
+      "title": "",
+      "headline": "Crash reports are down by about a third…",
+      "start": 0.0,
+      "end": 31.34,
+      "page": null,
+      "image": null,
+      "words": 93
+    },
+    {
+      "title": "",
+      "headline": "The decision today is to move export into…",
+      "start": 31.34,
+      "end": 63.5,
+      "page": null,
+      "image": null,
+      "words": 97
+    },
+    {
+      "title": "",
+      "headline": "Marco profiles the notebook loader and shares the…",
+      "start": 63.5,
+      "end": 88.58,
+      "page": null,
+      "image": null,
+      "words": 72
+    }
+  ],
+  "partials": [],
+  "notes": [
+    "transcribed with Whisper base"
+  ],
+  "seconds": {
+    "summary": 0.0,
+    "outline": 0.0
+  },
+  "sections": [
+    {
+      "title": "",
+      "start": 0.0,
+      "end": 31.34,
+      "page": null,
+      "text": "Good morning everyone and welcome to the weekly sync for the Lantern Notes app. This is a short one, so let's get straight into it. First, the release. Version 2.4 went out to beta testers on Tuesday. Crash reports are down by about a third compared with the last beta and most of the remaining crashes come from the new sync screen. Priya will look into the sync screen crash and report back by Thursday. Second, performance. Using a notebook with more than 500 notes still takes over 2 seconds on older phones."
+    },
+    {
+      "title": "",
+      "start": 31.34,
+      "end": 63.5,
+      "page": null,
+      "text": "We agreed that the target is under 1 second. Marco will profile the notebook loader this week and share the numbers in the team channel. 3rd, the onboarding survey. We got 112 responses. People like the clean design, but many said they could not find the export button. The decision today is to move export into the main menu for the next release. needs to update the help pages once the new menu is merged. Fourth, hiring. We are still looking for a second designer. Please send any referrals to Dana before the end of the month."
+    },
+    {
+      "title": "",
+      "start": 63.5,
+      "end": 88.58,
+      "page": null,
+      "text": "Finally, a reminder that the office is closed next Monday for the public holiday. So the next sync moves to Tuesday at 10. To recap the action items, Priya investigates the sync screen crash by Thursday. Marco profiles the notebook loader and shares the results. updates the help pages after the menu change and everyone sends designer referrals to Dana by the end of the month. Thanks everyone. That's all for today."
+    }
+  ]
+}
